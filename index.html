@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finanças Inteligentes</title>
+    <!-- Link para o arquivo CSS separado -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header id="header-titulo">
+        <h1>💰 Finanças Inteligentes</h1>
+        <p>Aprenda a economizar e investir seu dinheiro de forma simples.</p>
+    </header>
+
+    <!-- MENU DE NAVEGAÇÃO -->
+    <nav>
+        <button class="nav-btn active" data-tab="inicio">Início</button>
+        <button class="nav-btn" data-tab="poupanca">Poupança</button>
+        <button class="nav-btn" data-tab="controle">Controle</button>
+        <button class="nav-btn" data-tab="metas">Metas</button>
+        <button class="nav-btn" data-tab="dicas">Dicas</button>
+        <button class="nav-btn" data-tab="investimentos">Investimentos</button>
+    </nav>
+
+    <main>
+      
+        <!-- ABA INÍCIO -->
+        <div id="inicio" class="tab-content active">
+            <section>
+                <h2>Bem-vindo</h2>
+                <p>Organizar o dinheiro é o primeiro passo para conquistar seus objetivos e garantir tranquilidade no futuro.</p>
+                <img src="https://images.unsplash.com/photo-1579621970795-87facc2f976?auto=format&fit=crop&w=800&q=80" alt="Moedas e plantas representando crescimento financeiro">
+            </section>
+            <section>
+                <h2>Por que guardar dinheiro?</h2>
+                <p>A poupança ajuda a criar uma reserva para emergências e permite realizar grandes projetos com segurança.</p>
+            </section>
+            <section>
+                <h2>Dicas Financeiras Rápidas</h2>
+                <ul>
+                    <li>✔ Faça um orçamento mensal.</li>
+                    <li>✔ Evite compras por impulso.</li>
+                    <li>✔ Invista todos os meses.</li>
+                    <li>✔ Tenha uma reserva de emergência.</li>
+                </ul>
+            </section>
+        </div>
+      
+        <!-- ==================== PARTE 2: ABA POUPANÇA ==================== -->
+        <div id="poupanca" class="tab-content">
+            <section>
+                <h2>O que é a poupança?</h2>
+                <p>A poupança é uma forma simples e segura de guardar dinheiro. Ela permite criar uma reserva financeira para emergências, viagens, estudos e outros objetivos pessoais.</p>
+            </section>
+            <section>
+                <h2>Por que guardar dinheiro?</h2>
+                <ul>
+                    <li>✔ Ter uma reserva de emergência.</li>
+                    <li>✔ Realizar sonhos e objetivos.</li>
+                    <li>✔ Evitar endividamento.</li>
+                    <li>✔ Ter mais tranquilidade financeira.</li>
+                </ul>
+            </section>
+            <section>
+                <h2>Como começar?</h2>
+                <ol>
+                    <li>Defina uma meta bem clara.</li>
+                    <li>Guarde um valor fixo todos os meses.</li>
+                    <li>Evite gastar com compras desnecessárias.</li>
+                    <li>Acompanhe sua evolução regularmente.</li>
+                </ol>
+            </section>
+            <section>
+                <h2>Simulador de Economia</h2>
+                <form id="form-poupanca" onsubmit="event.preventDefault(); simularPoupanca();">
+                    <label for="valor-poupanca">Quanto você consegue guardar por mês? (R$)</label>
+                    <input type="number" id="valor-poupanca" placeholder="Digite o valor">
+                    <button type="submit" class="btn-acao">Simular</button>
+                </form>
+                <h3 id="resultado-poupanca" style="margin-top: 1rem; color: var(--primary);"></h3>
+            </section>
+            <section>
+                <h2>Dica do Dia</h2>
+                <blockquote>"Guardar dinheiro não significa deixar de viver, mas garantir um futuro mais tranquilo."</blockquote>
+            </section>
+        </div>
+
+        <!-- ==================== PARTE 3: ABA CONTROLE ==================== -->
+        <div id="controle" class="tab-content">
+            <section>
+                <h2>Por que controlar os gastos?</h2>
+                <p>Registrar todas as entradas e saídas de dinheiro ajuda a evitar dívidas, economizar mais e alcançar seus objetivos com clareza.</p>
+            </section>
+            <section>
+                <h2>Controle Financeiro</h2>
+                <form id="form-controle" onsubmit="event.preventDefault(); calcularSaldo();">
+                    <label for="salario">Salário (R$)</label>
+                    <input type="number" id="salario" placeholder="Digite seu salário">
+                    <label for="despesas">Despesas (R$)</label>
+                    <input type="number" id="despesas" placeholder="Digite suas despesas">
+                    <button type="submit" class="btn-acao">Calcular Saldo</button>
+                </form>
+            </section>
+            <section>
+                <h2>Resumo Financeiro</h2>
+                <ul>
+                    <li id="res-salario">💰 Salário informado: R$ 0,00</li>
+                    <li id="res-despesas">💸 Total de despesas: R$ 0,00</li>
+                    <li id="res-saldo">✅ Dinheiro restante: R$ 0,00</li>
+                </ul>
+            </section>
+            <section>
+                <h2>Dicas para controlar seus gastos</h2>
+                <ol>
+                    <li>Anote todos os seus gastos do dia a dia.</li>
+                    <li>Evite compras motivadas por impulso.</li>
+                    <li>Defina um limite de gastos para cada categoria.</li>
+                    <li>Revise seu orçamento ao final de cada mês.</li>
+                </ol>
+            </section>
+            <section>
+                <h2>Frase Motivacional</h2>
+                <blockquote>"Pequenos controles hoje geram grandes resultados amanhã."</blockquote>
+            </section>
+        </div>
+
+        <!-- ==================== PARTE 4: ABA METAS ==================== -->
+        <div id="metas" class="tab-content">
+            <section>
+                <h2>Por que criar metas?</h2>
+                <p>Definir metas financeiras mantém o foco e facilita a realização de sonhos, como comprar uma casa, fazer uma viagem ou criar sua reserva de emergência.</p>
+            </section>
+            <section>
+                <h2>Minha Meta</h2>
+                <form id="form-metas" onsubmit="event.preventDefault(); calcularProgresso();">
+                    <label for="meta-valor">Valor da Meta (R$)</label>
+                    <input type="number" id="meta-valor" placeholder="Ex.: 10000" value="10000">
+                    <label for="meta-guardado">Valor Guardado (R$)</label>
+                    <input type="number" id="meta-guardado" placeholder="Ex.: 3500" value="3500">
+                    <button type="submit" class="btn-acao">Calcular Progresso</button>
+                </form>
+            </section>
+            <section>
+                <h2>Progresso</h2>
+                <p>Meta: <strong id="txt-meta">R$ 10.000,00</strong></p>
+                <p>Guardado: <strong id="txt-guardado">R$ 3.500,00</strong></p>
+                <div class="barra">
+                    <div class="progresso" id="barra-progresso" style="width: 35%;">35%</div>
+                </div>
+            </section>
+            <section>
+                <h2>Dicas para alcançar sua meta</h2>
+                <ul>
+                    <li>✔ Guarde dinheiro todos os meses.</li>
+                    <li>✔ Evite gastos desnecessários.</li>
+                    <li>✔ Busque formas de aumentar sua renda.</li>
+                    <li>✔ Revise suas metas regularmente.</li>
+                </ul>
+            </section>
+            <section>
+                <h2>Frase Motivacional</h2>
+                <blockquote>"Toda grande conquista começa com uma pequena economia."</blockquote>
+            </section>
+        </div>
+
+        <!-- ==================== PARTE 5: ABA DICAS ==================== -->
+        <div id="dicas" class="tab-content">
+            <section>
+                <h2>Por que seguir dicas financeiras?</h2>
+                <p>Ter bons hábitos financeiros ajuda a economizar, evitar dívidas e conquistar seus objetivos com muito mais rapidez e segurança.</p>
+            </section>
+            <section>
+                <h2>10 Dicas para economizar</h2>
+                <ul>
+                    <li>✔ Faça um orçamento mensal.</li>
+                    <li>✔ Evite compras por impulso.</li>
+                    <li>✔ Compare preços antes de comprar.</li>
+                    <li>✔ Tenha uma reserva de emergência.</li>
+                    <li>✔ Invista parte da sua renda.</li>
+                    <li>✔ Evite usar o cartão de crédito sem planejamento.</li>
+                    <li>✔ Corte gastos desnecessários.</li>
+                    <li>✔ Aproveite promoções com consciência.</li>
+                    <li>✔ Defina metas financeiras bem claras.</li>
+                    <li>✔ Acompanhe seus gastos diariamente.</li>
+                </ul>
+            </section>
+            <section>
+                <h2>Desafio da Economia</h2>
+                <form id="form-desafio" onsubmit="event.preventDefault(); registrarDesafio();">
+                    <label for="desafio-valor">Quanto você pretende economizar este mês? (R$)</label>
+                    <input type="number" id="desafio-valor" placeholder="Digite um valor">
+                    <button type="submit" class="btn-acao">Registrar</button>
+                </form>
+                <h3 id="msg-desafio" style="margin-top: 1rem; color: var(--primary);"></h3>
+            </section>
+            <section>
+                <h2>Hábitos Financeiros Saudáveis</h2>
+                <ol>
+                    <li>Anotar todas as despesas diárias.</li>
+                    <li>Pagar todas as contas rigorosamente em dia.</li>
+                    <li>Guardar dinheiro assim que receber, antes de gastar.</li>
+                    <li>Investir com frequência mensal.</li>
+                    <li>Revisar seu orçamento ao final do mês.</li>
+                </ol>
+            </section>
+            <section>
+                <h2>Frase Motivacional</h2>
+                <blockquote>"O sucesso financeiro começa com pequenas decisões tomadas todos os dias."</blockquote>
+            </section>
+        </div>
+
+        <!-- ==================== PARTE 6: ABA INVESTIMENTOS ==================== -->
+        <div id="investimentos" class="tab-content">
+            <section>
+                <h2>Por que investir?</h2>
+                <p>Investir é a forma mais eficaz de fazer seu dinheiro render ao longo do tempo, protegendo-o da inflação e acelerando a conquista dos seus sonhos.</p>
+            </section>
+            <section>
+                <h2>Principais tipos de investimentos</h2>
+                <ul>
+                    <li>💰 Poupança (Baixo rendimento)</li>
+                    <li>📄 Tesouro Direto (Segurança do governo)</li>
+                    <li>🏦 CDB (Rendimento garantido)</li>
+                    <li>📈 Fundos de Investimento</li>
+                    <li>📊 Ações (Renda variável)</li>
+                </ul>
+            </section>
+            <section>
+                <h2>Simulador de Rendimentos (1 ano)</h2>
+                <form id="form-investimento" onsubmit="event.preventDefault(); simularInvestimento();">
+                    <label for="valor-mensal">Valor que consegue guardar por mês (R$)</label>
+                    <input type="number" id="valor-mensal" placeholder="Ex.: 200">
+                    <button type="submit" class="btn-acao">Simular Rendimento</button>
+                </form>
+                <h3 id="resultado-investimento" style="margin-top: 1rem; color: var(--primary);"></h3>
+            </section>
+            <section>
+                <h2>Dicas fundamentais para investir</h2>
+                <ol>
+                    <li>Invista de forma regular todos os meses.</li>
+                    <li>Estude bem a opção antes de aplicar seu dinheiro.</li>
+                    <li>Diversifique em diferentes tipos de investimentos.</li>
+                    <li>Crie primeiro sua reserva de emergência.</li>
+                    <li>Mantenha o foco no longo prazo.</li>
+                </ol>
+            </section>
+            <section>
+                <h2>Frase Motivacional</h2>
+                <blockquote>"Investir hoje é construir a tranquilidade financeira de amanhã."</blockquote>
+            </section>
+        </div>
+      
+    <!-- SCRIPT DE CONTROLE DAS ABAS E CÁLCULOS -->
+    <script>
+        const cabecalhos = {
+            inicio: {
+                titulo: "💰 Finanças Inteligentes",
+                subtitulo: "Aprenda a economizar e investir seu dinheiro de forma simples."
+            },
+            poupanca: {
+                titulo: "🏦 Poupança",
+                subtitulo: "Aprenda a guardar dinheiro para conquistar seus objetivos."
+            },
+            controle: {
+                titulo: "💳 Controle de Gastos",
+                subtitulo: "Organize suas finanças e saiba exatamente para onde vai seu dinheiro."
+            },
+            metas: {
+                titulo: "🎯 Metas Financeiras",
+                subtitulo: "Planeje seus objetivos e acompanhe sua evolução passo a passo."
+            },
+            dicas: {
+                titulo: "💡 Dicas Financeiras",
+                subtitulo: "Pequenas atitudes diárias que transformam sua vida financeira."
+            },
+            investimentos: {
+                titulo: "📈 Investimentos",
+                subtitulo: "Faça seu dinheiro trabalhar e crescer de forma inteligente."
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const buttons = document.querySelectorAll('.nav-btn');
+            const contents = document.querySelectorAll('.tab-content');
+            const header = document.getElementById('header-titulo');
+
+            buttons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabId = button.getAttribute('data-tab');
+
+                    buttons.forEach(btn => btn.classList.remove('active'));
+                    contents.forEach(content => content.classList.remove('active'));
+
+                    button.classList.add('active');
+
+                    const activeTab = document.getElementById(tabId);
+                    if (activeTab) {
+                        activeTab.classList.add('active');
+                    }
+
+                    if (header && cabecalhos[tabId]) {
+                        header.querySelector('h1').textContent = cabecalhos[tabId].titulo;
+                        header.querySelector('p').textContent = cabecalhos[tabId].subtitulo;
+                    }
+
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+        });
+
+        // Funções de Cálculo
+        function calcularEconomia() {
+            const valor = parseFloat(document.getElementById('valor').value);
+            const resultado = document.getElementById('resultado-inicio');
+            if (isNaN(valor) || valor <= 0) {
+                resultado.textContent = "Por favor, digite um valor válido.";
+                return;
+            }
+            resultado.textContent = `Em 1 ano, guardando R$ ${valor.toFixed(2)} por mês, você terá R$ ${(valor * 12).toFixed(2)}!`;
+        }
+
+        function simularPoupanca() {
+            const valor = parseFloat(document.getElementById('valor-poupanca').value);
+            const resultado = document.getElementById('resultado-poupanca');
+            if (isNaN(valor) || valor <= 0) {
+                resultado.textContent = "Por favor, digite um valor válido.";
+                return;
+            }
+            resultado.textContent = `Em 6 meses você terá R$ ${(valor * 6).toFixed(2)} e em 1 ano R$ ${(valor * 12).toFixed(2)}!`;
+        }
+
+        function calcularSaldo() {
+            const salario = parseFloat(document.getElementById('salario').value) || 0;
+            const despesas = parseFloat(document.getElementById('despesas').value) || 0;
+            const saldo = salario - despesas;
+
+            document.getElementById('res-salario').textContent = `💰 Salário informado: R$ ${salario.toFixed(2)}`;
+            document.getElementById('res-despesas').textContent = `💸 Total de despesas: R$ ${despesas.toFixed(2)}`;
+            document.getElementById('res-saldo').textContent = `✅ Dinheiro restante: R$ ${saldo.toFixed(2)}`;
+        }
+
+        function calcularProgresso() {
+            const meta = parseFloat(document.getElementById('meta-valor').value) || 0;
+            const guardado = parseFloat(document.getElementById('meta-guardado').value) || 0;
+            if (meta <= 0) {
+                alert("O valor da meta precisa ser maior que zero.");
+                return;
+            }
+            let porcentagem = (guardado / meta) * 100;
+            if (porcentagem > 100) porcentagem = 100;
+
+            document.getElementById('txt-meta').textContent = `R$ ${meta.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+            document.getElementById('txt-guardado').textContent = `R$ ${guardado.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`;
+            
+            const barra = document.getElementById('barra-progresso');
+            barra.style.width = `${porcentagem}%`;
+            barra.textContent = `${porcentagem.toFixed(1)}%`;
+        }
+
+        function registrarDesafio() {
+            const valor = parseFloat(document.getElementById('desafio-valor').value);
+            const msg = document.getElementById('msg-desafio');
+            if (isNaN(valor) || valor <= 0) {
+                msg.textContent = "Digite um valor válido para aceitar o desafio.";
+                return;
+            }
+            msg.textContent = `🚀 Desafio aceito! Você vai tentar economizar R$ ${valor.toFixed(2)} este mês. Força!`;
+        }
+
+        function simularInvestimento() {
+            const inicial = parseFloat(document.getElementById('valor-inicial').value) || 0;
+            const mensal = parseFloat(document.getElementById('valor-mensal').value) || 0;
+            const resultado = document.getElementById('resultado-investimento');
+
+            let total = inicial;
+            const taxa = 0.008; 
+            for(let i = 0; i < 12; i++) {
+                total = (total + mensal) * (1 + taxa);
+            }
+            resultado.textContent = `Após 1 ano investindo, o montante estimado será de aproximadamente R$ ${total.toFixed(2)}`;
+        }
+    </script>
+</body>
+</html>
